@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <header>
+        <h1>RESUME BUILDER</h1>
+        <p style="opacity: 0.8;">Generate and Export to PDF</p>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="editor-panel">
+            <h2 class="panel-title">Details</h2>
+            <form id="resumeForm">
+                
+                <div class="form-group">
+                    <label>Personal Info</label>
+                    <input type="text" id="name" placeholder="Full Name"  required>
+                    <input type="text" id="job" placeholder="Job Title"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact</label>
+                    <input type="email" id="email" placeholder="Email Address"  required>
+                    
+                    <div class="phone-group">
+                        <select id="countryCode" required>
+                            <option value="">Country</option>
+                            <option value="US">USA (+1) | 10 Digits</option>
+                            <option value="IN" selected>India (+91) | 10 Digits</option>
+                            <option value="GB">UK (+44) | 10 Digits</option>
+                            <option value="JP">Japan (+81) | 10 Digits</option>
+                        </select>
+                        <input type="text" id="phone" placeholder="Phone Number"  title="Only digits are allowed" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience</label>
+                    <input type="text" id="company" placeholder="Company Name"  required>
+                    <input type="text" id="role" placeholder="Role/Position"  required>
+                    <input type="text" id="desc" placeholder="Brief Description/Key Achievements"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Education</label>
+                    <input type="text" id="uni" placeholder="University/School Name"  required>
+                  <input type="number" id="year" placeholder="Graduation Year"  min="1900" max="2100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Skills</label>
+                    <input type="text" id="skills" placeholder="Comma separated (e.g. Figma, CSS, React)"required>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" id="generateBtn"><i class="fas fa-sync-alt"></i> Update Preview</button>
+                    <button type="button" id="downloadBtn"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="preview-area">
+            <div id="resumePreview">
+                
+                <div class="res-header">
+                    <div>
+                        <h1 id="pName">Your Name</h1>
+                        <h2 id="pJob">Job Title</h2>
+                    </div>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> <span id="pEmail">your.email@example.com</span></p>
+                        <p><i class="fas fa-phone"></i> <span id="pPhone">123-456-7890</span></p>
+                    </div>
+                </div>
+
+                <div class="section-head"><i class="fas fa-briefcase"></i> Work Experience</div>
+                <div class="item">
+                    <div class="item-title" id="pCompany">Company Name</div>
+                    <div class="item-sub" id="pRole">Role/Position</div>
+                    <div class="item-desc" id="pDesc">Brief Description of Responsibilities.</div>
+                </div>
+
+                <div class="section-head"><i class="fas fa-graduation-cap"></i> Education</div>
+                <div class="item">
+                    <div class="item-title" id="pUni">University Name</div>
+                    <div class="item-date" id="pYear">Year</div>
+                </div>
+
+                <div class="section-head"><i class="fas fa-layer-group"></i> Skills</div>
+                <div class="skills-grid" id="pSkills">
+                    <span class="skill-tag">Skill 1</span>
+                    <span class="skill-tag">Skill 2</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

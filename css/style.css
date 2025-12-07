@@ -1,0 +1,377 @@
+/* --- 1. CORE ANIMATIONS & VARIABLES --- */
+:root {
+    --primary: #6366f1;
+    --secondary: #ec4899;
+    --accent: #8b5cf6;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-light: #f3f4f6;
+    --text-dark: #1f2937;
+    --warning-red: #ef4444; 
+    --chroma-gradient: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #0f172a, #312e81, #be185d, #4338ca);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating background particles */
+.particles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+.particle {
+    position: absolute;
+    display: block;
+    background: rgba(255, 255, 255, 0.1);
+    bottom: -150px;
+    animation: floatUp 25s infinite linear;
+    border-radius: 50%;
+}
+.particle:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 15s; }
+.particle:nth-child(2) { left: 30%; width: 40px; height: 40px; animation-duration: 25s; animation-delay: 2s;}
+.particle:nth-child(3) { left: 70%; width: 100px; height: 100px; animation-duration: 20s; animation-delay: 4s;}
+.particle:nth-child(4) { left: 90%; width: 60px; height: 60px; animation-duration: 18s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* --- 2. LAYOUT --- */
+header {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: slideDown 1s ease-out;
+}
+
+@keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    background: linear-gradient(to right, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+}
+
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* --- 3. INPUT FORM (Glassmorphism) --- */
+.editor-panel {
+    flex: 1;
+    min-width: 350px;
+    max-width: 500px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: slideInLeft 1s ease-out;
+}
+
+.panel-title {
+    color: white; 
+    border-bottom: 1px solid rgba(255,255,255,0.2); 
+    padding-bottom: 10px;
+}
+
+@keyframes slideInLeft { from { transform: translateX(-50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.form-group { margin-bottom: 1.5rem; }
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #a5b4fc;
+}
+
+/* PHONE INPUT GROUP STYLING (FIXED ALIGNMENT) */
+.phone-group {
+    display: flex;
+    gap: 10px;
+    align-items: center; /* FIX: Align items vertically */
+}
+.phone-group select {
+    flex-shrink: 0;
+    width: 130px; 
+    height: 50px; /* FIX: Explicit height to match input */
+}
+.phone-group input {
+    flex-grow: 1;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box; 
+    transition: 0.3s all;
+    /* Reset for select */
+    appearance: none; 
+}
+
+/* FIX: Consistent vertical spacing for stacked inputs */
+.form-group input, 
+.form-group select {
+    margin-top: 5px; 
+}
+
+/* FIX: Remove default arrows from number inputs for clean look */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    -moz-appearance: textfield; /* Firefox */
+}
+
+
+select {
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.3) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="white" d="M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z"/></svg>') no-repeat right 10px center;
+    padding-right: 30px;
+}
+select option {
+    color: var(--text-dark); /* Options should be readable */
+    background: #fff;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.5);
+    border-color: var(--secondary);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    transform: scale(1.02);
+}
+
+/* --- 4. BUTTONS (Liquid Motion Animations) --- */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 2rem;
+}
+
+button {
+    flex: 1;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    z-index: 1;
+}
+
+#generateBtn {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: white;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+#downloadBtn {
+    background: linear-gradient(90deg, #ec4899, #db2777);
+    color: white;
+    box-shadow: 0 5px 15px rgba(236, 72, 153, 0.4);
+}
+
+/* Button Hover Effects (same) */
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+/* Button Click (Active) Effect (same) */
+button:active {
+    transform: scale(0.95);
+}
+
+/* --- NEW ANIMATIONS --- */
+
+/* Pulse animation on successful update */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+.pulse-animate {
+    animation: pulse 1s ease-out;
+}
+
+/* Jelly Wobble animation on download/processing */
+@keyframes jelly-wobble {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.05) rotate(1deg); }
+  60% { transform: scale(0.95) rotate(-1deg); }
+}
+.wobble-animate {
+    animation: jelly-wobble 0.6s ease-in-out infinite;
+}
+
+
+/* Shine sweep effect on buttons (same) */
+button::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+button:hover::after { left: 100%; }
+
+/* --- 5. PREVIEW SECTION (The A4 Paper) --- */
+.preview-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    animation: slideInRight 1s ease-out;
+    perspective: 1000px;
+}
+
+@keyframes slideInRight { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* A4 PAPER CONTAINER */
+#resumePreview {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    color: #333;
+    padding: 40px;
+    box-sizing: border-box; 
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    position: relative;
+    transform-origin: top center;
+    /* Tilt and bounce animation */
+    transform: scale(0.8) rotateX(5deg) rotateY(5deg);
+    transition: transform 0.5s ease-out; 
+}
+#resumePreview:hover {
+    /* Subtle straighten on hover */
+    transform: scale(0.8) rotateX(0deg) rotateY(0deg); 
+}
+
+/* RESUME INTERNAL STYLING (BIG FONT) */
+.res-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.res-header h1 {
+    font-family: 'Playfair Display', serif;
+    /* LARGE FONT FOR NAME */
+    font-size: 4rem; 
+    color: #1f2937;
+    text-shadow: none;
+    background: none;
+    -webkit-text-fill-color: #1f2937;
+    margin: 0;
+    line-height: 1;
+}
+
+.res-header h2 {
+    /* LARGE FONT FOR JOB TITLE */
+    font-size: 1.5rem; 
+    color: #6366f1;
+    margin: 5px 0 0 0;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.contact-details {
+    text-align: right;
+    font-size: 0.9rem;
+    color: #555;
+}
+.contact-details p { margin: 3px 0; }
+.contact-details i { color: #6366f1; margin-right: 5px; }
+
+.section-head {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1f2937;
+    border-bottom: 1px solid #e5e7eb;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.item { margin-bottom: 15px; }
+.item-title { font-weight: 700; font-size: 1rem; color: #000; }
+.item-sub { color: #6366f1; font-weight: 500; font-size: 0.95rem; }
+.item-date { font-size: 0.85rem; color: #6b7280; font-style: italic; }
+.item-desc { font-size: 0.95rem; color: #374151; margin-top: 5px; line-height: 1.5; }
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.skill-tag {
+    background: #f3f4f6;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* --- RESPONSIVE SCALING --- */
+@media (max-width: 1200px) {
+    #resumePreview { transform: scale(0.6) rotateX(5deg) rotateY(5deg); margin-bottom: -300px; }
+    #resumePreview:hover { transform: scale(0.6) rotateX(0deg) rotateY(0deg); }
+}
+@media (max-width: 768px) {
+    .main-container { flex-direction: column; align-items: center; }
+    #resumePreview { transform: scale(0.45) rotateX(0deg) rotateY(0deg); margin-bottom: -450px; }
+    h1 { font-size: 2.5rem; }
+    .btn-group { flex-direction: column; }
+}
